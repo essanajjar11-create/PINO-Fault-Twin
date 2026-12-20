@@ -1,0 +1,19 @@
+# User-requested exclusions
+s10791-026-10048-6.pdf
+
+# Python build/cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Temporary and OS files
+~$*.docx
+*.tmp
+.DS_Store
+Thumbs.db

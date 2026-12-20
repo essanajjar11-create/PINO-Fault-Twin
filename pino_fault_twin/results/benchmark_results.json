@@ -1,0 +1,87 @@
+{
+  "n_test_per_line": 220,
+  "in_dist_L05": {
+    "PINO": {
+      "accuracy": 100.0,
+      "macro_f1": 100.0,
+      "loc_mae_percent": 4.414315595416843,
+      "loc_mae_km": 6.621473393125265,
+      "latency_ms": 2.2536572727403836
+    },
+    "1D-CNN": {
+      "accuracy": 99.54545454545455,
+      "macro_f1": 99.5451702768776,
+      "loc_mae_percent": 6.147766411958291,
+      "loc_mae_km": 9.221649617937437,
+      "latency_ms": 0.45791090911651816
+    },
+    "BiLSTM": {
+      "accuracy": 100.0,
+      "macro_f1": 100.0,
+      "loc_mae_percent": 8.469480567382313,
+      "loc_mae_km": 12.70422085107347,
+      "latency_ms": 2.3011268181397266
+    },
+    "Mho_Distance_Relay": {
+      "zone1_decision_accuracy": 69.0,
+      "under_reaches": 62,
+      "z1_internal_faults": 165,
+      "total_faults": 200,
+      "under_reach_rate_percent": 37.57575757575757,
+      "loc_mae_percent": 16.920275017251015,
+      "latency_ms": 20.00442150001618,
+      "adaptive_under_reaches": 11,
+      "adaptive_over_reaches": 0,
+      "z1_external_faults": 35
+    },
+    "Traveling_Wave_Locator": {
+      "wavefront_detection_rate": 100.0,
+      "loc_mae_percent": 24.100275390738876,
+      "loc_median_percent": 9.116356715034147,
+      "latency_ms": 1.062602808290147,
+      "compute_ms": 0.03311749999284075
+    }
+  },
+  "zero_shot_L10": {
+    "PINO": {
+      "accuracy": 100.0,
+      "macro_f1": 100.0,
+      "loc_mae_percent": 3.3089681432537,
+      "loc_mae_km": 8.27242035813425,
+      "latency_ms": 2.1768804545610525
+    },
+    "1D-CNN": {
+      "accuracy": 70.45454545454545,
+      "macro_f1": 68.10804383906441,
+      "loc_mae_percent": 47.86676405179315,
+      "loc_mae_km": 119.66691012948287,
+      "latency_ms": 0.34973818183061667
+    },
+    "BiLSTM": {
+      "accuracy": 96.36363636363636,
+      "macro_f1": 96.36833288414024,
+      "loc_mae_percent": 18.28837421498616,
+      "loc_mae_km": 45.7209355374654,
+      "latency_ms": 2.2311245454767974
+    },
+    "Mho_Distance_Relay": {
+      "zone1_decision_accuracy": 70.0,
+      "under_reaches": 60,
+      "z1_internal_faults": 166,
+      "total_faults": 200,
+      "under_reach_rate_percent": 36.144578313253014,
+      "loc_mae_percent": 15.120826309263602,
+      "latency_ms": 20.004233499989823,
+      "adaptive_under_reaches": 15,
+      "adaptive_over_reaches": 0,
+      "z1_external_faults": 34
+    },
+    "Traveling_Wave_Locator": {
+      "wavefront_detection_rate": 100.0,
+      "loc_mae_percent": 23.827088761751867,
+      "loc_median_percent": 12.585103235702906,
+      "latency_ms": 1.7351361723500822,
+      "compute_ms": 0.031023500018818595
+    }
+  }
+}

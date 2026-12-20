@@ -1,0 +1,57 @@
+# Default Configuration for PINO Digital Twin for Transmission Line Fault Diagnostics
+
+system:
+  frequency_hz: 50.0
+  sampling_rate_hz: 10000.0       # 10 kHz (standard DFR / IEC 61850 SV)
+  window_samples: 256             # 25.6 ms rolling window (1.28 cycles at 50 Hz)
+  pre_fault_window_samples: 176   # 17.6 ms pre-fault reference prior to fault arrival
+  post_fault_window_samples: 80   # 8.0 ms post-fault buffer wait (sub-half-cycle protection)
+  channels: 8                     # Va, Vb, Vc, V0, Ia, Ib, Ic, I0
+  device: "auto"                  # cuda or cpu
+  random_seed: 42
+
+physics:
+  dimensionless: true
+  zero_sequence_features: true # Explicit V0 and I0 channels
+  telegrapher_loss: true
+  boundary_condition_loss: true
+  hif_loss: true
+  lambda_data_class: 1.0
+  lambda_data_loc: 10.0
+  lambda_data_res: 4.0
+  lambda_telegrapher: 0.15
+  lambda_boundary: 0.10
+  lambda_hif: 0.05
+
+model:
+  in_channels: 8               # 3-phase v*, i* + v0*, i0* in dimensionless space
+  hidden_channels: 64          # FNO hidden spectral dimension d_v
+  modes: 16                    # Top Fourier modes k_max retained
+  num_layers: 4                # Number of SpectralConv1d layers
+  num_classes: 11              # Normal (0) + 10 Fault Classes (AG, BG, CG, AB, BC, CA, ABG, BCG, CAG, LLL)
+  dropout: 0.05
+
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  epochs: 50
+  scheduler_step_size: 15
+  scheduler_gamma: 0.5
+  patience: 10
+
+data_generation:
+  train_samples: 2000
+  val_samples: 400
+  test_samples_per_line: 200
+  noise_snr_db_range: [20.0, 50.0]
+  fault_resistance_range_ohm: [0.1, 500.0]
+  fault_inception_angle_deg: [0.0, 360.0]
+  fault_location_ratio_range: [0.05, 0.95]
+
+protection_benchmark:
+  distance_relay:
+    zone1_reach_percent: 80.0
+    zone2_reach_percent: 120.0
+    zone3_reach_percent: 150.0
+    k0_compensation: true
